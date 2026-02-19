@@ -1,0 +1,133 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300..700;1,300..700&display=swap');
+
+
+
+@import "tailwindcss";
+
+
+
+@theme {
+  --color-cognac-bg: #000000;
+  --color-cognac-bg-pearl: #1A1A1A;
+  --color-cognac-green-glow: #66ff00;
+  --color-cognac-green: #00FF00;
+  --color-cognac-pearl: #F8F7F7;
+  --color-cognac-pearl-glow: #F5FEFD;
+  
+  /* Gradients for pearl reflex */
+  --gradient-pearl-bg: linear-gradient(135deg, var(--color-cognac-bg) 0%, var(--color-cognac-bg-pearl) 50%, var(--color-cognac-bg) 100%);
+  --gradient-green-shine: linear-gradient(45deg, var(--color-cognac-green), var(--color-cognac-green-glow));
+  --gradient-pearl-text: linear-gradient(135deg, var(--color-cognac-pearl), var(--color-cognac-pearl-glow));
+  
+  /* Shadows for luxury depth */
+  --shadow-pearl-glow: 0 0 20px rgba(245, 245, 245, 0.1);
+  --shadow-green-shimmer: 0 0 30px rgba(178, 34, 34, 0.4);
+  --shadow-opulent: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+@layer base {
+  html {
+    /* Font stack for luxury serif + modern sans fallback */
+    font-family: "Cormorant", serif;
+  }
+  
+  body {
+    @apply bg-cognac-bg text-cognac-pearl antialiased;
+    background: var(--gradient-pearl-bg);
+    background-attachment: fixed;
+  }
+}
+
+/* Utility classes for cognac theme */
+@layer utilities {
+  .bg-cognac-pearl {
+    background: var(--gradient-pearl-bg);
+  }
+  
+  .text-pearl-glow {
+    background: var(--gradient-pearl-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Animated Green Nebula Background */
+  .bg-cognac-nebula {
+    position: relative;
+    background: var(--gradient-pearl-bg);
+    overflow: hidden;
+  }
+  
+  .bg-cognac-nebula::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+      /* Primary nebula glow */
+      radial-gradient(circle at 20% 80%, rgba(102, 255, 0, 0.08) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(0, 255, 0, 0.06) 0%, transparent 50%),
+      radial-gradient(circle at 40% 40%, rgba(102, 255, 0, 0.04) 0%, transparent 60%),
+      radial-gradient(circle at 90% 70%, rgba(0, 255, 0, 0.05) 0%, transparent 50%);
+    animation: nebulaFloat 20s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 0;
+  }
+  
+  .bg-cognac-nebula::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+      /* Floating particles */
+      radial-gradient(2px 2px at 30px 30px, rgba(102, 255, 0, 0.15), transparent),
+      radial-gradient(2px 2px at 90px 80px, rgba(0, 255, 0, 0.12), transparent),
+      radial-gradient(1px 1px at 150px 20px, rgba(102, 255, 0, 0.1), transparent),
+      radial-gradient(1px 1px at 220px 120px, rgba(0, 255, 0, 0.08), transparent);
+    animation: particlesDrift 25s linear infinite;
+    pointer-events: none;
+    z-index: 0;
+  }
+  
+  /* Animations */
+  @keyframes nebulaFloat {
+    0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.6; }
+    33% { transform: translate(10px, -10px) scale(1.05); opacity: 0.8; }
+    66% { transform: translate(-8px, 8px) scale(0.98); opacity: 0.4; }
+  }
+  
+  @keyframes particlesDrift {
+    0% { transform: translateX(0) translateY(0); }
+    100% { transform: translateX(20px) translateY(20px); }
+  }
+  
+  /* Animated text gradients using your cognac colors */
+  .animate-gradient-shine {
+    background-size: 200% 100% !important;
+    background-position: 200% 0;
+    animation: gradient-shine 4s ease-in-out infinite;
+  }
+  
+  .animate-gradient-shine-slow {
+    background-size: 200% 100% !important;
+    background-position: 200% 0;
+    animation: gradient-shine 10s ease-in-out infinite;
+  }
+}
+
+@keyframes gradient-shine {
+  0% { background-position: 200% 0; }
+  50% { background-position: 0% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@theme {
+  --shadow-green-shimmer: 0 0 30px rgba(0, 255, 0, 0.3);
+}
+
